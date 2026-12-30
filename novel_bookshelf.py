@@ -73,3 +73,47 @@ def add_book(title, author, shelf_name, keywords):
 
     print("Book added successfully.")
 
+
+def display_shelves():
+    print("===== My Bookshelves =====")
+
+    if len(shelves) == 0:
+        print("No bookshelves available.")
+        return
+
+    for shelf_name, book_ids in shelves.items():
+        print(f"{shelf_name}: {len(book_ids)} books")
+
+    print(f"\nTotal bookshelves: {len(shelves)}")
+    print(f"Total books: {len(books)}")
+
+
+def search_books(keyword):
+    keyword = keyword.strip().lower()
+    results = []
+
+    for book in books:
+        if (keyword in book["title"].lower()
+            or keyword in book["author"].lower()
+            or keyword in book["shelf"].lower()
+            or keyword in " ".join(book["keywords"]).lower()):
+
+            results.append(book)
+
+    return results
+
+def display_search_results(keyword):
+    results = search_books(keyword)
+
+    if results == []:
+        print("No matching books found.")
+        return
+
+    print(f"{len(results)} books found.")
+
+    for book in results:
+        print(f"\nBook ID: {book['id']}")
+        print(f"Title: {book['title']}")
+        print(f"Author: {book['author']}")
+        print(f"Bookshelf: {book['shelf']}")
+
